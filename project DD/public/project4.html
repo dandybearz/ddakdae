@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>딱밤 대학교 - 코믹 프레젠테이션</title>
+    <link rel="stylesheet" href="project2.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">4</span>
+        </div>
+
+        <!-- 슬라이드 1: 작성자 소개 & 프로젝트 이름 -->
+        <div class="slide active">
+            <div class="comic-bubble main-title">
+                <h1>💥 딱밤 대학교 💥</h1>
+                <div class="subtitle">실시간 위치 기반 미니게임의 혁명!</div>
+            </div>
+            
+            <div class="character-intro">
+                <div class="character">
+                    <div class="avatar">👨‍💻</div>
+                    <div class="speech-bubble">
+                        <p><strong>안녕하세요! 개발자  백현철입니다!</strong></p>
+                        <p>오늘은 제가 피와 땀으로 만든 <br><strong>"딱밤 대학교"</strong>를 소개하겠습니다!</p>
+                        <div class="bubble-tail"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="comic-effects">
+                <div class="effect-text">BAM!</div>
+                <div class="effect-text">POW!</div>
+                <div class="effect-text">WOW!</div>
+            </div>
+
+            <div class="project-features">
+                <div class="feature-badge">🎮 실시간 게임</div>
+                <div class="feature-badge">📍 위치 기반</div>
+                <div class="feature-badge">⚡ Socket.IO</div>
+                <div class="feature-badge">💾 MSSQL</div>
+            </div>
+        </div>
+
+        <!-- 슬라이드 2: 사용법 -->
+        <div class="slide">
+            <div class="comic-title">
+                <h2>🎯 게임 사용법</h2>
+                <div class="subtitle">3단계로 끝나는 초간단 플레이!</div>
+            </div>
+
+            <div class="usage-steps">
+                <div class="step-card step-1">
+                    <div class="step-number">1️⃣</div>
+                    <div class="step-content">
+                        <h3>위치 설정하기</h3>
+                        <div class="comic-bubble small">
+                            <p>"어디서 플레이할까요?"</p>
+                        </div>
+                        <div class="step-description">
+                            가상의 위치(X, Y 좌표)를 설정하세요!<br>
+                            <strong>200m 반경</strong> 내의 플레이어와 매칭됩니다!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card step-2">
+                    <div class="step-number">2️⃣</div>
+                    <div class="step-content">
+                        <h3>매칭 대기</h3>
+                        <div class="comic-bubble small">
+                            <p>"상대를 찾는 중..."</p>
+                        </div>
+                        <div class="step-description">
+                            <strong>Socket.IO</strong>가 실시간으로<br>
+                            근처의 상대를 찾아드립니다!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card step-3">
+                    <div class="step-number">3️⃣</div>
+                    <div class="step-content">
+                        <h3>게임 플레이</h3>
+                        <div class="comic-bubble small">
+                            <p>"가위! 바위! 보!"</p>
+                        </div>
+                        <div class="step-description">
+                            간단한 미니게임을 즐기고<br>
+                            <strong>아이템</strong>으로 역전의 기회를!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fun-fact">
+                <div class="lightbulb">💡</div>
+                <p><strong>꿀팁:</strong> 흑기사와 백기사 아이템으로 운명을 바꿔보세요!</p>
+            </div>
+        </div>
+
+        <!-- 슬라이드 3: 도식 (시스템 아키텍처) -->
+        <div class="slide">
+            <div class="comic-title">
+                <h2>🏗️ 시스템 구조도</h2>
+                <div class="subtitle">이렇게 돌아가고 있어요!</div>
+            </div>
+
+            <div class="architecture-comic">
+                <div class="arch-layer client-layer">
+                    <div class="layer-title">👨‍💻 클라이언트 (프론트엔드)</div>
+                    <div class="tech-stack">
+                        <span class="tech">HTML</span>
+                        <span class="tech">CSS</span>
+                        <span class="tech">Vanilla JS</span>
+                    </div>
+                    <div class="layer-description">
+                        사용자가 보는 화면!<br>
+                        "예쁘고 사용하기 쉽게!"
+                    </div>
+                </div>
+
+                <div class="connection-arrow">
+                    <div class="arrow">⬇️</div>
+                    <div class="connection-label">HTTP + WebSocket</div>
+                    <div class="arrow">⬆️</div>
+                </div>
+
+                <div class="arch-layer server-layer">
+                    <div class="layer-title">🔧 서버 (백엔드)</div>
+                    <div class="tech-stack">
+                        <span class="tech">Node.js</span>
+                        <span class="tech">Express</span>
+                        <span class="tech">Socket.IO</span>
+                    </div>
+                    <div class="layer-description">
+                        실시간 매칭의 핵심!<br>
+                        "빠르고 안정적으로!"
+                    </div>
+                </div>
+
+                <div class="connection-arrow">
+                    <div class="arrow">⬇️</div>
+                    <div class="connection-label">SQL 쿼리</div>
+                    <div class="arrow">⬆️</div>
+                </div>
+
+                <div class="arch-layer database-layer">
+                    <div class="layer-title">💾 데이터베이스</div>
+                    <div class="tech-stack">
+                        <span class="tech">MSSQL</span>
+                    </div>
+                    <div class="layer-description">
+                        모든 정보의 보물창고!<br>
+                        "안전하게 저장!"
+                    </div>
+                </div>
+            </div>
+
+            <div class="architecture-note">
+                <div class="note-icon">📝</div>
+                <p><strong>특별한 점:</strong> Express와 Socket.IO가 같은 세션을 공유해서 <br>HTTP와 WebSocket 통신이 완벽하게 연동돼요!</p>
+            </div>
+        </div>
+
+        <!-- 슬라이드 4: 핵심 기술 -->
+        <div class="slide">
+            <div class="comic-title">
+                <h2>⚡ 핵심 기술들</h2>
+                <div class="subtitle">이런 멋진 기술들을 사용했어요!</div>
+            </div>
+
+            <div class="tech-showcase">
+                <div class="tech-card realtime">
+                    <div class="tech-icon">🔄</div>
+                    <h3>실시간 매칭</h3>
+                    <div class="comic-bubble tech-bubble">
+                        <p>"찾았다! 200m 내의 상대!"</p>
+                    </div>
+                    <div class="tech-details">
+                        <ul>
+                            <li><strong>Socket.IO</strong>로 실시간 통신</li>
+                            <li><strong>피타고라스 정리</strong>로 거리 계산</li>
+                            <li><strong>셀프 조인 SQL</strong>로 효율적 탐색</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tech-card database">
+                    <div class="tech-icon">🗄️</div>
+                    <h3>똑똑한 DB 설계</h3>
+                    <div class="comic-bubble tech-bubble">
+                        <p>"테이블을 나눠서 성능 UP!"</p>
+                    </div>
+                    <div class="tech-details">
+                        <ul>
+                            <li><strong>4개 테이블</strong>로 역할 분담</li>
+                            <li><strong>트랜잭션</strong>으로 데이터 안전</li>
+                            <li><strong>인덱스</strong>로 빠른 검색</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tech-card items">
+                    <div class="tech-icon">🎲</div>
+                    <h3>전략적 아이템</h3>
+                    <div class="comic-bubble tech-bubble">
+                        <p>"역전의 한 수!"</p>
+                    </div>
+                    <div class="tech-details">
+                        <ul>
+                            <li><strong>백기사:</strong> 패배 → 무승부</li>
+                            <li><strong>흑기사:</strong> 무승부 → 재대결</li>
+                            <li><strong>복잡한 상태 관리</strong> 구현</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tech-card debugging">
+                    <div class="tech-icon">🐛</div>
+                    <h3>버그와의 전쟁</h3>
+                    <div class="comic-bubble tech-bubble">
+                        <p>"Stale Socket.ID를 잡았다!"</p>
+                    </div>
+                    <div class="tech-details">
+                        <ul>
+                            <li><strong>페이지 이동</strong> 시 Socket 재연결</li>
+                            <li><strong>동적 ID 갱신</strong>으로 해결</li>
+                            <li><strong>디버깅 스킬</strong> 레벨업!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-message">
+                <div class="message-box">
+                    <h3>🎉 감사합니다! 🎉</h3>
+                    <p>질문이 있으시면 언제든 말씀해주세요!</p>
+                    <div class="celebration">🎊 🎈 🎁 🎂 🎊</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn">◀ 이전</button>
+        <button class="nav-btn" id="nextBtn">다음 ▶</button>
+        <button class="nav-btn" id="homeBtn">🏠 홈</button>
+    </div>
+
+    <script src="project2.js"></script>
+</body>
+</html>

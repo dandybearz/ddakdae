@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="dice.css">
+    <title>주사위 게임</title>
+</head>
+<body>
+    <div class="main_container">
+        <div class="title_game1">
+            <p>주사위 게임</p>
+        </div>
+        <h3 id="game-status-text">상대방을 기다리는 중...</h3>
+
+        <div class="pvp_box">
+            <div class="you_box">
+                <p class="you_font">You</p>
+                <div class="you_dice" id="player-dice">
+                    <img src="/img/one.gif" alt="1" data-value="1" class="hidden"/>
+                    <img src="/img/two.gif" alt="2" data-value="2" class="hidden" />
+                    <img src="/img/three.gif" alt="3" data-value="3" class="hidden" />
+                    <img src="/img/four.gif" alt="4" data-value="4" class="hidden" />
+                    <img src="/img/five.gif" alt="5" data-value="5" class="hidden" />
+                    <img src="/img/six.gif" alt="6" data-value="6" class="hidden" />
+                </div>
+            </div>
+            <div class="enemy_box">
+                <p class="enemy_font">Enemy</p>
+                <div class="enemy_dice" id="opponent-dice">
+                    <img src="/img/one.gif" alt="1" data-value="1" class="hidden" />
+                    <img src="/img/two.gif" alt="2" data-value="2" class="hidden" />
+                    <img src="/img/three.gif" alt="3" data-value="3" class="hidden" />
+                    <img src="/img/four.gif" alt="4" data-value="4" class="hidden" />
+                    <img src="/img/five.gif" alt="5" data-value="5" class="hidden" />
+                    <img src="/img/six.gif" alt="6" data-value="6" class="hidden" />
+                </div>
+            </div>
+        </div>
+        <div class="countbox" id="choice-box">
+            <div class="roll_dice">
+                <button class="dice" id="roll-button">
+                    <img src="/img/dice2.gif" alt="주사위 굴리기" class="dice_img" title="주사위">
+                </button>
+            </div>
+        </div>
+        <div class="show_result">
+            <img id="win_gif" src="/img/win.gif" class="hidden" />
+            <img id="lose_gif" src="/img/lose.gif" class="hidden" />
+            <img id="draw_gif" src="/img/draw.gif" class="hidden" />
+        </div>
+
+        <!-- 흑기사/백기사 버튼 영역 -->
+        <div class="knight_options" id="knight-options-box" style="display: none;">
+            <p id="knight-message"></p>
+            <div class="knight_buttons">
+                <!-- 백기사: 패배를 무승부로 -->
+                <button id="white-knight-btn" class="knight_button">
+                    <img src="/img/white_k.gif" alt="백기사 소환" title="백기사 소환 (패배를 무승부로)">
+                </button>
+                <!-- 흑기사: 무승부를 재대결로 -->
+                <button id="black-knight-btn" class="knight_button">
+                    <img src="/img/black_k.gif" alt="흑기사 소환" title="흑기사 소환 (무승부 시 재대결)">
+                </button>
+            </div>
+            <button id="continue-btn" class="continue_button">그냥 결과 받아들이기</button>
+        </div>
+
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/dice.js"></script>
+</body>
+</html>
+

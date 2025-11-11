@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/3c85d01d-a668-4c11-b14b-ead86489d17d/resourceGroups/appsvc_linux_koreacentral/providers/Microsoft.Web/sites/dandybears-game",
+    "appService.deploySubpath": "."
+}

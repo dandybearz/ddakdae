@@ -1,0 +1,18 @@
+{
+  "name": "project-dd",
+  "version": "1.0.0",
+  "main": "gamepage.js",
+  "scripts": {
+    "start": "node gamepage.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mssql": "^11.0.1",
+    "socket.io": "^4.8.1",
+    "dotenv": "^17.2.3"
+  }
+}

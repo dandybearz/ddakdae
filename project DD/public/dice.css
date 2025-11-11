@@ -1,0 +1,180 @@
+.main_container {
+    position: relative;
+    width: 350px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.title_game1 {
+    font-size: 30px;
+    color: #5f98d6;
+}
+
+#game-status-text {
+    margin: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 24px;
+}
+
+.dice_img {
+    width: 100px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.dice {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.pvp_box {
+    display: flex;
+    justify-content: space-between;
+    width: 300px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.you_box,
+.enemy_box {
+    width: 130px;
+    min-height: 160px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-left: 5px;
+    margin-right: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.enemy_dice,
+.you_dice {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    /* 이미지가 겹칠 공간을 확보하기 위해 고정 높이를 줍니다. */
+    margin-top: 10px;
+}
+
+.enemy_dice img,
+.you_dice img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.you_font {
+    font-size: 30px;
+    margin: 0;
+    color: #5f98d6;
+}
+
+.enemy_font {
+    font-size: 30px;
+    margin: 0;
+    color: red;
+}
+
+.countbox {
+    width: 300px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.show_result {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    height: 250px;
+    z-index: 100;
+}
+
+.show_result img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hidden {
+    display: none;
+}
+
+/*  흑기사/백기사 버튼 영역  */
+.knight_options {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e9e9e9;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.knight_options p {
+    font-weight: bold;
+    margin: 0 0 10px 0;
+}
+
+.knight_buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.knight_button {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.knight_button:hover {
+    transform: scale(1.1);
+}
+
+.knight_button img {
+    width: 80px;
+    height: 80px;
+}
+
+.continue_button {
+    padding: 8px 15px;
+    border: 1px solid #999;
+    border-radius: 5px;
+    background-color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.continue_button:hover {
+    background-color: #f0f0f0;
+}

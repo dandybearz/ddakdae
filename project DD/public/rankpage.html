@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="rankpage.css">
+    <title>랭킹 페이지</title>
+</head>
+
+<body>
+    <div class="main_container">
+        <p class="page_title">랭킹 페이지</p>
+        
+        <div class="rank_button">
+            <div class="main_ranking">
+                <img src="/img/attacker.gif" alt="메인 랭킹" class="attacker_img" title="메인 랭킹"
+                    onclick="showSection('attacker_box')">
+            </div>
+            <div class="knight_ranking">
+                <img src="/img/knight.gif" alt="흑*백기사 랭킹" class="knight_img" title="흑*백기사 랭킹"
+                    onclick="showSection('knight_box')">
+            </div>
+        </div>
+
+        <!-- 메인 랭킹 목록이 표시될 영역 -->
+        <div class="rankbox section" id="attacker_box">
+            <p>랭킹 정보를 불러오는 중...</p>
+        </div>
+
+        <!-- 기사 랭킹 목록이 표시될 영역 -->
+        <div class="rankbox_active section" id="knight_box" >
+            <!-- JS가 제어할 수 있도록 id 부여 -->
+            <div class="white_rank" id="white_rank_list">
+                <p>백기사 랭킹</p>
+            </div>
+            <!-- JS가 제어할 수 있도록 id 부여 -->
+            <div class="black_rank" id="black_rank_list">
+                <p>흑기사 랭킹</p>
+            </div>
+        </div>
+
+        <div class="buttongroup">
+                <div class="mainpage">
+                        <a href="/mainpage.html">
+                                <img src="/img/home.gif" alt="메인화면 " class="mainpage_img" title="메인 화면">
+                        </a>
+                </div>
+                <div class="logout">
+                        <a href="#">
+                                <img src="/img/logout.gif" alt="로그아웃" class="logout_img" title="로그아웃">
+                        </a>
+                </div>
+        </div>
+
+    </div>
+    <script src="/rankpage.js"></script>
+</body>
+</html>
+

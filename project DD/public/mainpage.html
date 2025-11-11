@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="mainpage.css">
+    <title>딱밤 대학교입니다.</title>
+</head>
+
+<body>
+    <div class="main_container">
+
+        <div class="img">
+            <img src="/img/logo.png" alt="딱밤대학교 로고">
+        </div>
+        <div class="name">
+            <h1> 딱 밤 대 학 교 </h1>
+        </div>
+        <div class="id">
+            
+            <span id="welcome-message">어서오세요, 님!</span>
+        </div>
+
+        <div class="click_status">
+            <div class="score">
+                <img src="/img/score1.gif" alt="스코어" class="score_img" title="현재 스코어" onclick="showSection('count')">
+            </div>
+
+            <div class="inven">
+                <img src="/img/inven1.gif" alt="인벤" class="inven_img" title="인벤토리 보기"
+                    onclick="showSection('inventory')">
+            </div>
+        </div>
+
+        <div class="floatingbox">
+            <div class="count_scroll section" id="count">
+                <div class="countbox_active">
+                    <div class="count">
+                        <!-- 각 정보 항목에 id를 부여합니다. -->
+                        <h4 id="win-count">딱밤 공격 횟수: </h4>
+                        <h4 id="lose-count">딱밤 수비 횟수: </h4>
+                        <h4 id="wk-summon-count">딱밤 백기사 소환 횟수: </h4>
+                        <h4 id="bk-summon-count">딱밤 흑기사 소환 횟수: </h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inventory section" id="inventory" style="display:none;">
+                <div class="countbox_active">
+                    <!-- 각 정보 항목에 id를 부여합니다. -->
+                    <h4 id="wk-ticket">백기사 소환권 : </h4>
+                    <h4 id="bk-ticket">흑기사 소환권 : </h4>
+                    <h4 id="reward">백기사 보상금 : </h4>
+                </div>
+            </div>
+
+            <div class="buttongroup">
+                <div class="matchingpage">
+                    <a href="/matchingpage.html">
+                        <img src="/img/matching1.gif" alt="게임매칭" title="게임 매칭">
+                    </a>
+                </div>
+                <div class="rankpage">
+                    <a href="/rankpage.html">
+                        <img src="/img/rank1.gif" alt="랭크" title="랭킹 보기">
+                    </a>
+                </div>
+                <div class="logout">
+                    <a href="#" id="logout-button">
+                        <img src="/img/logout.gif" alt="로그아웃" title="로그아웃">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- mainpage.js를 불러오는 스크립트 태그를 확인합니다. -->
+       
+    <script src="/mainpage.js"></script>
+</body>

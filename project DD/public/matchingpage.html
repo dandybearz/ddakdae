@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="matchingpage.css">
+    <title>매칭 중</title>
+</head>
+
+<body>
+    <div class="main_container">
+
+
+        <div class="matching_page">
+            <header>
+                <div class="matching">
+                    <img src="/img/find2.gif" alt="매칭 중" class="matching_img" title="매칭 중">
+                </div>
+                <h2 id="matching-status">매칭 중...</h2>
+            </header>
+        </div>
+        <div class="matching_cancel">
+            <div class="matching_cancel_ask">
+                <p>매칭 취소</p>
+            </div>
+            <a href="#" id="cancel-button">
+                <img src="/img/cancel.gif" alt="매칭 취소" class="matching_cancel_img" title="매칭 취소">
+            </a>
+        </div>
+
+        <!-- 이 부분은 나중에 상대방 정보를 보여주는 등 확장 기능을 위해 남겨둡니다. -->
+        <div class="opponent_info" style="display: none;">
+            <img src="/img/default_profile.png" alt="상대 프로필" class="opponent_img">
+            <p class="opponent_nickname">닉네임</p>
+            <p class="opponent_score">현재 성적: 0점</p>
+            <div class="battle_buttons">
+                <button class="start_battle" onclick="location.href='gamepage.html'">대결 시작</button>
+                <button class="run_away" onclick="location.href='mainpage.html'">도망가기</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Socket.IO 클라이언트 라이브러리와 matchingpage.js를 불러옵니다. -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/matchingpage.js"></script>
+</body>
+

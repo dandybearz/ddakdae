@@ -1,0 +1,103 @@
+/* 기본 컨테이너 및 텍스트 스타일 */
+.main_container {
+    width: 350px;   
+    margin: 80px auto;  
+    padding: 30px;  
+    background-color: #f9f9f9;  
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+}
+
+.img img{
+    display: block;
+    margin: 0px auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.name{
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #5f98d6;
+}
+
+.id{
+    width: 100%;
+    margin: 10px auto;
+    font-size: 20px;
+}
+
+/* --- 상단 버튼 2개 (스코어, 인벤토리) 레이아웃 수정 --- */
+.click_status {
+    display: flex;  
+    justify-content: center; /* 버튼들을 중앙으로 정렬 */
+    gap: 150px; /* 버튼 사이에 50px 간격 추가 */
+    align-items: center;    
+    width: 100%; 
+    margin-top: 20px;   
+    margin-bottom: 10px;    
+}
+
+/* 스코어, 인벤토리 이미지 공통 스타일 (불필요한 margin 제거) */
+.score_img, .inven_img {
+    width: 65px;    
+    height: 65px;   
+    cursor: pointer; 
+    transition: transform 0.2s ease; /* 부드러운 확대 효과 */
+}
+
+/* 마우스를 올렸을 때 약간 커지는 효과 추가 */
+.score_img:hover, .inven_img:hover, .buttongroup img:hover {
+    transform: scale(1.1);
+}
+
+
+/* 정보 표시창 스타일 */
+.floatingbox{
+    overflow-x: auto; 
+    white-space: nowrap; 
+    padding: 10px 0;
+}
+
+.countbox_active{
+    width: 300px; 
+    height: 250px;
+    margin: 20px auto; 
+    padding: 15px; 
+    background-color: #f9f9f9;
+    border: 1px solid #ddd; 
+    border-radius: 5px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.count, .inventory{
+    width: 100%;
+    text-align: left;
+}
+
+
+/* --- 하단 버튼 3개 (매칭, 랭킹, 로그아웃) 레이아웃 수정 --- */
+.buttongroup {
+    display: flex;
+    justify-content: space-around; /* 버튼들을 균등한 간격으로 배치 */
+    align-items: center;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.buttongroup div {
+    text-align: center;
+}
+
+/* 하단 버튼 3개의 이미지 크기를 통일하고, 불필요한 margin을 제거합니다. */
+.buttongroup img {
+    width: 65px;
+    height: 65px;
+    cursor: pointer;
+    transition: transform 0.2s ease; /* 부드러운 확대 효과 */
+}

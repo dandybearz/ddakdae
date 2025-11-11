@@ -1,0 +1,105 @@
+.login_container {
+    width: 350px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color:  #f9f9f9;  
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* 그림자 */
+}
+
+.img video { 
+  display: block;
+  margin: 0px auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.name{
+    margin-top: 25px;
+    font-size: 12px;
+    color: #5f98d6;
+}
+
+.id_box input{
+    width: 55%;
+    margin-top: 10px;
+    margin-bottom: 5px; 
+    padding: 12px;   
+    font-size: 14px;  
+    box-sizing: border-box; 
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.password_box input{
+    width: 55%;
+    padding: 12px;   
+    font-size: 14px;  
+    box-sizing: border-box; 
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.login_button {
+    display: flex;           /* 자식 요소를 flex 컨테이너로 */
+    justify-content: center; /* 가로 중앙 정렬 */
+    align-items: center;     /* 세로 중앙 정렬 */
+    margin-top: 10px;        /* 필요시 위쪽 여백 */
+}
+
+button.login {
+    border: none;       /* 테두리 제거 */
+    background: none;   /* 배경 제거 */
+    padding: 0;         /* 여백 제거 */
+    cursor: pointer;    /* 마우스 커서 포인터 */
+    outline: none;      /* 클릭 후 포커스 테두리 제거 */
+
+    display: flex;      /* flex로 변환 */
+    justify-content: center; /* 가로 중앙 정렬 */
+    align-items: center;     /* 세로 중앙 정렬 */
+}
+
+.login_img{
+    width: 70px;      
+    height: 60px; 
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.link {
+    display: flex;
+    justify-content: center;   /* 가로 가운데 */
+    align-items: center;       /* 세로 가운데 */
+    gap: 10px;                 /* 두 링크 간격 */
+    margin-top: 10px;
+}
+
+.link a{
+    display: flex;             /* 글자+이미지 가로 배치 */
+    align-items: center;       /* 세로 가운데 정렬 */
+    gap: 5px;                  /* 글자와 이미지 간격 */
+    color: #5f98d6;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.join_img{
+    width: 50px;      
+    height: 50px;     
+    cursor: pointer; 
+    margin-left: 10px;
+    margin-top: 10px;
+}
+.idpw_img{
+    width: 50px;      
+    height: 50px;     
+    cursor: pointer; 
+    margin-left: 10px;
+    margin-top: 10px;
+}

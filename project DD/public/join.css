@@ -1,0 +1,58 @@
+.main_container {
+    width: 350px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color:  #f9f9f9;  
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+}
+
+.img img{
+    display: block;
+    margin-bottom: 10px;
+    max-width: 100%;
+    height: auto;
+}
+
+.id_Box, .pw_Box, .name, .birthday, .email{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; 
+    color: #5f98d6;
+}
+
+.id_Box input, .pw_Box input, .name input, .birthday input,.email input{
+    width: 55%;
+    padding: 12px;   
+    font-size: 14px;  
+    box-sizing: border-box; 
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.id_Box p, .pw_Box p, .name p, .birthday p, .email p{
+    width: 80px; 
+    text-align: right;
+    line-height: 20px;  /*input 박스와 높이를 비슷하게하려고 추가.*/
+}
+
+#joinBtn {
+    border: none;       /* 테두리 제거 */
+    background: none;   /* 배경 제거 */
+    padding: 0;         /* 여백 제거 */
+    cursor: pointer;    /* 마우스 커서 포인터 */
+    outline: none;      /* 클릭 후 포커스 테두리 제거 */
+}
+
+
+
+.join_button img{
+    width: 65px;
+    margin-top: 10px;
+}

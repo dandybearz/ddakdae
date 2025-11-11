@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="Rock_Paper_Scissors.css">
+    <title>가위바위보 게임</title>
+</head>
+
+<body>
+    <div class="main_container">
+        <div class="title_game1">
+            <p>가위 바위 보</p>
+        </div>
+        <!--  게임 상태를 알려주는 텍스트 영역 -->
+        <h3 id="game-status-text">상대방을 기다리는 중...</h3>
+
+        <div class="pvp_box">
+            <div class="you_box">
+                <p class="you_font">You</p>
+                <div class="you_hand" id="player-hand">      
+                    <img src="/img/Scissors.gif" alt="가위" data-move="scissors" class="hidden">
+                    <img src="/img/rock.gif" alt="바위" data-move="rock" class="hidden">
+                    <img src="/img/paper.gif" alt="보" data-move="paper" class="hidden">
+                </div>
+            </div>
+            <div class="enemy_box">
+                <p class="enemy_font">Enemy</p>
+                <div class="enemy_hand" id="opponent-hand">
+                    <img src="/img/Scissors.gif" alt="가위" data-move="scissors" class="hidden">
+                    <img src="/img/rock.gif" alt="바위" data-move="rock" class="hidden">
+                    <img src="/img/paper.gif" alt="보" data-move="paper" class="hidden">
+                </div>
+            </div>
+        </div>
+        <div class="countbox" id="choice-box">
+            <div class="Rock_Paper_Scissors">
+                <button class="choice" data-move="scissors">
+                    <img src="/img/Scissors.gif" alt="가위" class="Scissors_img" title="가위">
+                </button>
+                <button class="choice" data-move="rock">
+                    <img src="/img/rock.gif" alt="바위" class="rock_img" title="주먹">
+                </button>
+                <button class="choice" data-move="paper">
+                    <img src="/img/paper.gif" alt="보" class="paper_img" title="보">
+                </button>
+            </div>
+        </div>
+        <div class="show_result">
+            <img id="win_gif" src="/img/win2.gif" class="hidden" />
+            <img id="lose_gif" src="/img/lose2.gif" class="hidden" />
+            <img id="draw_gif" src="/img/draw2.gif" class="hidden" />
+        </div>
+
+        <div class="knight_options" id="knight-options-box" style="display: none;">
+            <p id="knight-message"></p>
+            <div class="knight_buttons">
+                <!-- 백기사: 패배를 무승부로 -->
+                <button id="white-knight-btn" class="knight_button">
+                    <img src="/img/white_k.gif" alt="백기사 소환" title="백기사 소환 (패배를 무승부로)">
+                </button>
+                <!-- 흑기사: 무승부를 재대결로 -->
+                <button id="black-knight-btn" class="knight_button">
+                    <img src="/img/black_k.gif" alt="흑기사 소환" title="흑기사 소환 (무승부 시 재대결)">
+                </button>
+            </div>
+            <button id="continue-btn" class="continue_button">그냥 결과 받아들이기</button>
+        </div>
+
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/rock_paper_scissors.js"></script>
+</body>

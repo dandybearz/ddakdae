@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>딱밤 대학교: 게임 흐름 애니메이션</title>
+    <style>
+        /* 기본 스타일 */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #EEEBDC; /* [수정됨] */
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* 컨트롤 버튼 스타일 */
+        #controls {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button {
+            font-size: 16px;
+            padding: 10px 20px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+
+        button:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* 애니메이션 컨테이너 */
+        #animation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* 플로우차트 배경 이미지 */
+        #flowchart-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* 교수님 이미지 스타일 */
+        .professor {
+            position: absolute;
+            width: 100px;
+            height: auto;
+            border-radius: 50%;
+            border: 3px solid #ffcc00;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            transition: top 1.5s ease-in-out, left 1.5s ease-in-out, transform 0.5s ease;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* 격돌 애니메이션 효과 */
+        @keyframes clash-animation {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            25% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(-5deg);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(0.9) rotate(5deg);
+            }
+
+            75% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(-2deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .clash {
+            animation: clash-animation 0.5s ease-in-out;
+        }
+
+        /* --- 고양이 움짤 스타일 --- */
+        #cat-fight-gif {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            height: auto;
+            z-index: 20;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="controls">
+        <button id="start-btn">애니메이션 시작</button>
+        <button id="reset-btn">처음으로</button>
+        <button id="presentation-btn">발표 자료로</button>
+    </div>
+
+    <div id="animation-container">
+        <img id="flowchart-bg" src="img/플로우차트2.png" alt="게임 흐름도">
+        <img id="prof1" class="professor" src="img/전익진교수님.png" alt="전익진 교수님">
+        <img id="prof2" class="professor" src="img/최근의교수님.png" alt="최근의 교수님" style="display: none;">
+        <img id="cat-fight-gif" src="img/고양이싸움.gif" alt="격돌!">
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startBtn = document.getElementById('start-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const prof1 = document.getElementById('prof1');
+            const prof2 = document.getElementById('prof2');
+            const catGif = document.getElementById('cat-fight-gif');
+            const presentationBtn = document.getElementById('presentation-btn');
+
+            const path = [
+                { top: '10%', left: '20%' },
+                { top: '17%', left: '20%' },
+                { top: '25%', left: '20%' },
+                { top: '25%', left: '30%' },
+                { top: '33%', left: '30%' },
+                { top: '40%', left: '30%' },
+                { top: '48%', left: '30%' },
+                { top: '48%', left: '45%' },
+                { top: '25%', left: '45%' },
+                { top: '25%', left: '55%' },
+                { top: '25%', left: '76%' }, // 11번째 지점 (격돌)
+                { top: '33%', left: '76%' },
+                { top: '40%', left: '76%' },
+                { top: '49%', left: '76%' },
+                { top: '57%', left: '80%' },
+                { top: '67%', left: '80%' },
+                { top: '75%', left: '80%' },
+                { top: '82%', left: '80%' }
+            ];
+
+            let currentStep = 0;
+            let animationInterval;
+
+            function setInitialPosition() {
+                currentStep = 0;
+                prof1.style.transition = 'none';
+                prof2.style.transition = 'none';
+
+                prof1.style.top = path[0].top;
+                prof1.style.left = path[0].left;
+                prof2.style.display = 'none';
+                catGif.style.display = 'none';
+
+                setTimeout(() => {
+                    prof1.style.transition = 'top 1.5s ease-in-out, left 1.5s ease-in-out, transform 0.5s ease';
+                    prof2.style.transition = 'top 1.5s ease-in-out, left 1.5s ease-in-out, transform 0.5s ease';
+                }, 100);
+            }
+
+            function moveProfessor() {
+                if (currentStep >= path.length - 1) {
+                    clearInterval(animationInterval);
+                    startBtn.disabled = false;
+                    return;
+                }
+
+                currentStep++;
+                const nextPosition = path[currentStep];
+
+                if (currentStep === 10) { 
+                    clearInterval(animationInterval);
+
+                    prof2.style.display = 'block';
+                    prof2.style.top = '25%';
+                    prof2.style.left = '95%';
+
+                    setTimeout(() => {
+                        prof1.style.top = nextPosition.top;
+                        prof1.style.left = nextPosition.left;
+                        prof2.style.top = nextPosition.top;
+                        prof2.style.left = nextPosition.left;
+                    }, 100);
+
+                    setTimeout(() => {
+                        prof1.classList.add('clash');
+                        prof2.classList.add('clash');
+
+                        setTimeout(() => {
+                            prof1.classList.remove('clash');
+                            prof2.classList.remove('clash');
+                            prof2.style.display = 'none'; 
+
+                            catGif.style.display = 'block';
+
+                            setTimeout(() => {
+                                catGif.style.display = 'none';
+                                animationInterval = setInterval(moveProfessor, 2500);
+                            }, 6000); 
+
+                        }, 500); 
+                    }, 1600); 
+
+                } else { 
+                    prof1.style.top = nextPosition.top;
+                    prof1.style.left = nextPosition.left;
+                }
+            }
+
+            startBtn.addEventListener('click', () => {
+                if (currentStep > 0) return; 
+                startBtn.disabled = true;
+                animationInterval = setInterval(moveProfessor, 3200); 
+            });
+
+            resetBtn.addEventListener('click', () => {
+                clearInterval(animationInterval);
+                setInitialPosition();
+                startBtn.disabled = false;
+            });
+
+            presentationBtn.addEventListener('click', () => {
+                window.location.href = 'project.html';
+            });
+
+            setInitialPosition();
+        });
+    </script>
+</body>
+
+</html>

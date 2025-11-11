@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>딱밤 대학교: 게임 흐름 애니메이션</title>
+    <style>
+        /* 기본 스타일 */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* 컨트롤 버튼 스타일 */
+        #controls {
+            margin-bottom: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        button {
+            font-size: 16px;
+            padding: 10px 20px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+        button:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* 애니메이션 컨테이너 */
+        #animation-container {
+            width: 80vw;
+            max-width: 1600px;
+            height: 80vh;
+            max-height: 2000px;
+            position: relative; /* 자식 요소의 absolute 위치 기준 */
+            border: 2px solid #333;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        /* 플로우차트 배경 이미지 */
+        #flowchart-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* 이미지 비율 유지 */
+        }
+
+        /* 교수님 이미지 스타일 */
+        .professor {
+            position: absolute;
+            width: 80px; /* 이미지 크기 */
+            height: auto;
+            border-radius: 50%;
+            border: 3px solid #ffcc00;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            /* 부드러운 이동 효과 */
+            transition: top 1.5s ease-in-out, left 1.5s ease-in-out, transform 0.5s ease;
+            transform: translate(-50%, -50%); /* 이미지 중심을 좌표에 맞춤 */
+            z-index: 10;
+        }
+        
+        /* 격돌 애니메이션 효과 */
+        @keyframes clash-animation {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            25% { transform: translate(-50%, -50%) scale(1.2) rotate(-5deg); }
+            50% { transform: translate(-50%, -50%) scale(0.9) rotate(5deg); }
+            75% { transform: translate(-50%, -50%) scale(1.1) rotate(-2deg); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .clash {
+            animation: clash-animation 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>딱밤 대학교: 게임 흐름 애니메이션</h1>
+    <div id="controls">
+        <button id="start-btn">애니메이션 시작</button>
+        <button id="reset-btn">처음으로</button>
+    </div>
+
+    <div id="animation-container">
+        <!-- 배경이 될 플로우차트 이미지 -->
+        <img id="flowchart-bg" src="/img/플로우차트.png" alt="게임 흐름도">
+        
+        <!-- 움직일 교수님 이미지들 -->
+        <img id="prof1" class="professor" src="/img/전익진교수님.png" alt="전익진 교수님">
+        <img id="prof2" class="professor" src="/img/최근의교수님.png" alt="최근의 교수님" style="display: none;">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startBtn = document.getElementById('start-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const prof1 = document.getElementById('prof1');
+            const prof2 = document.getElementById('prof2');
+
+            // 플로우차트의 각 지점 좌표 (top%, left%)
+            const path = [
+                { top: '6%', left: '48%' },   // 1. 사용자 로그인 성공
+                { top: '12%', left: '48%' },  // 2. 메인 페이지 접속
+                { top: '19%', left: '48%' },  // 3. 게임 매칭 버튼 클릭?
+                { top: '25%', left: '33%' },  // 4. 매칭 페이지로 이동
+                { top: '33%', left: '33%' },  // 5. 'findGame' 이벤트 전송
+                { top: '40%', left: '48%' },  // 6. 대기열에 추가
+                { top: '48%', left: '63%' },  // 7. 매칭 성공 처리 (격돌 지점)
+                { top: '56%', left: '33%' },  // 8. 게임 페이지로 이동
+                { top: '63%', left: '48%' },  // 9. 'playerMove' 이벤트 전송
+                { top: '74%', left: '48%' },  // 10. 'provisionalResult' 전송
+                { top: '82%', left: '32%' },  // 11. 'useKnight' 이벤트
+                { top: '92%', left: '32%' },  // 12. 백기사 사용 분기
+                { top: '95%', left: '70%' }   // 13. 최종 결과 전송 (마무리)
+            ];
+
+            let currentStep = 0;
+            let animationInterval;
+
+            function setInitialPosition() {
+                currentStep = 0;
+                prof1.style.transition = 'none'; // 초기화 시에는 애니메이션 효과를 잠시 끔
+                prof2.style.transition = 'none';
+
+                prof1.style.top = path[0].top;
+                prof1.style.left = path[0].left;
+                prof2.style.display = 'none';
+
+                // 잠시 후 애니메이션 효과를 다시 켬
+                setTimeout(() => {
+                    prof1.style.transition = 'top 1.5s ease-in-out, left 1.5s ease-in-out, transform 0.5s ease';
+                    prof2.style.transition = 'top 1.5s ease-in-out, left 1.5s ease-in-out, transform 0.5s ease';
+                }, 100);
+            }
+
+            function moveProfessor() {
+                if (currentStep >= path.length - 1) {
+                    clearInterval(animationInterval);
+                    startBtn.disabled = false;
+                    return;
+                }
+
+                currentStep++;
+                const nextPosition = path[currentStep];
+
+                // 격돌 이벤트 처리
+                if (currentStep === 6) { // 7번째 지점 (매칭 성공 처리)
+                    // 두 번째 교수님 등장 위치 설정
+                    prof2.style.display = 'block';
+                    prof2.style.top = '48%';
+                    prof2.style.left = '90%';
+
+                    // 잠시 후 두 교수님이 격돌 지점으로 이동
+                    setTimeout(() => {
+                        prof1.style.top = nextPosition.top;
+                        prof1.style.left = nextPosition.left;
+                        prof2.style.top = nextPosition.top;
+                        prof2.style.left = nextPosition.left;
+                    }, 100);
+
+                    // 격돌 후 처리
+                    setTimeout(() => {
+                        // 격돌 애니메이션 클래스 추가
+                        prof1.classList.add('clash');
+                        prof2.classList.add('clash');
+                        
+                        // 잠시 후 두 번째 교수님 퇴장 및 애니메이션 클래스 제거
+                        setTimeout(() => {
+                            prof2.style.display = 'none';
+                            prof1.classList.remove('clash');
+                            prof2.classList.remove('clash');
+                        }, 500);
+                    }, 1600); // 이동 시간(1.5s) + 약간의 딜레이
+                
+                } else {
+                    prof1.style.top = nextPosition.top;
+                    prof1.style.left = nextPosition.left;
+                }
+            }
+
+            startBtn.addEventListener('click', () => {
+                if(currentStep > 0) return; // 이미 진행중이면 시작 안 함
+                startBtn.disabled = true;
+                animationInterval = setInterval(moveProfessor, 2500); // 2.5초마다 다음 단계로
+            });
+
+            resetBtn.addEventListener('click', () => {
+                clearInterval(animationInterval);
+                setInitialPosition();
+                startBtn.disabled = false;
+            });
+            
+            // 페이지 로드 시 초기 위치 설정
+            setInitialPosition();
+        });
+    </script>
+</body>
+</html>
